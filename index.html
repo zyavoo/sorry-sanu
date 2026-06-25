@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Sanu 🌸</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500&family=Caveat:wght@600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blush: #F2A7BB;
+    --deep: #2D1B33;
+    --cream: #FFF5EE;
+    --accent: #C75B7A;
+    --soft: #F9DDE8;
+  }
+
+  body {
+    background: var(--deep);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: var(--blush);
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+    opacity: 0.4;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.1; transform: scale(0.8); }
+    100% { opacity: 0.7; transform: scale(1.3); }
+  }
+
+  .card-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 460px;
+    width: 92%;
+    margin: 2rem auto;
+  }
+
+  .card {
+    background: var(--cream);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(242,167,187,0.25), 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .card-header {
+    background: linear-gradient(135deg, var(--accent) 0%, #9B3B5A 100%);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-header::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 130px; height: 130px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  .card-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -20px;
+    width: 110px; height: 110px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .emoji-big {
+    font-size: 4rem;
+    display: block;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .card-header h1 {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 2rem;
+    margin-top: 0.5rem;
+  }
+  .card-header .subtitle {
+    color: rgba(255,255,255,0.85);
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem;
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  .card-body {
+    padding: 2rem;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .sweet-msg {
+    background: var(--soft);
+    border-left: 4px solid var(--blush);
+    border-radius: 0 16px 16px 0;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .sweet-msg p {
+    color: var(--deep);
+    line-height: 1.75;
+    font-size: 0.93rem;
+  }
+  .sweet-msg .handwritten {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    color: var(--accent);
+    display: block;
+    margin-top: 0.6rem;
+  }
+
+  /* Programmer badge */
+  .prog-badge {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 1px solid rgba(242,167,187,0.3);
+    border-radius: 16px;
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .prog-badge .icon { font-size: 2.2rem; flex-shrink: 0; }
+  .prog-badge h3 {
+    color: var(--blush);
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .prog-badge p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1.4rem;
+  }
+  .btn {
+    flex: 1;
+    padding: 0.85rem 0.5rem;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    font-weight: 600;
+  }
+  .btn:active { transform: scale(0.96); }
+
+  .btn-yes {
+    background: linear-gradient(135deg, var(--accent), #9B3B5A);
+    color: white;
+    box-shadow: 0 4px 20px rgba(199,91,122,0.4);
+  }
+  .btn-yes:hover { box-shadow: 0 6px 24px rgba(199,91,122,0.6); transform: translateY(-2px); }
+
+  .btn-no {
+    background: #f0f0f0;
+    color: #888;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  .btn-no:hover { background: #e8e8e8; transform: translateY(-2px); }
+
+  /* Response popup */
+  .response-box {
+    display: none;
+    border-radius: 16px;
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1rem;
+    animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: center;
+  }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.85) translateY(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .response-box.yes-response {
+    background: linear-gradient(135deg, #FFE8F0, #FFC8D8);
+    border: 1.5px solid var(--blush);
+  }
+  .response-box.no-response {
+    background: linear-gradient(135deg, #f5f5f5, #ebebeb);
+    border: 1.5px solid #ddd;
+  }
+  .response-box .resp-emoji { font-size: 2rem; display: block; margin-bottom: 0.4rem; }
+  .response-box .resp-text {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    color: var(--deep);
+    line-height: 1.4;
+  }
+  .response-box.no-response .resp-text { color: #666; }
+
+  .hearts {
+    background: linear-gradient(135deg, var(--blush), var(--accent));
+    padding: 0.9rem;
+    text-align: center;
+    font-size: 1.5rem;
+    letter-spacing: 8px;
+    animation: heartbeat 1.8s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%, 100% { letter-spacing: 8px; }
+    50% { letter-spacing: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="card-wrap">
+  <div class="card">
+
+    <div class="card-header">
+      <span class="emoji-big">🌸</span>
+      <h1>Sanu ke liye</h1>
+      <span class="subtitle">ek dil se maafi... seedha dil se 💗</span>
+    </div>
+
+    <div class="card-body">
+
+      <div class="section-label">💌 Sunna zaroori hai</div>
+      <div class="sweet-msg">
+        <p>
+          Sanu, sach mein galat bol diya tha. Jo bola woh bilkul bhi sahi nahi tha — tum kisi ke ghar "jaane" wali cheez nahi ho,
+          tum khud ek poori duniya ho. Aur ek programmer jo itni mehnat karti hai — honestly tum deserve karti ho sirf respect.
+          Maafi maangta hoon, seedhe dil se. 🥺
+        </p>
+        <span class="handwritten">Bahut bura laga hoga, sorry Sanu. 🌷</span>
+      </div>
+
+      <div class="prog-badge">
+        <div class="icon">💻</div>
+        <div>
+          <h3>Sanu — Programmer ✨</h3>
+          <p>Jo code likhti hai, bugs fix karti hai, aur ek silly bande ki bakwaas bhi handle karti hai. Real talent. 🔥</p>
+        </div>
+      </div>
+
+      <div class="section-label">🤍 Ab faisla tumhara hai</div>
+
+      <div class="btn-row">
+        <button class="btn btn-yes" onclick="handleYes()">Maaf Kiya 🥰</button>
+        <button class="btn btn-no" onclick="handleNo()">Maaf Nahi Karungi 😤</button>
+      </div>
+
+      <div class="response-box" id="response-box"></div>
+
+    </div>
+
+    <div class="hearts">🌸 🌷 💗 🌷 🌸</div>
+  </div>
+</div>
+
+<script>
+  // Stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 45; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 4 + 's';
+    s.style.animationDuration = (2 + Math.random() * 3) + 's';
+    const size = 2 + Math.random() * 4;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    starsEl.appendChild(s);
+  }
+
+  const yesMessages = [
+    { emoji: '🥰', text: 'Shukriya Sanu! Tum bahut achhi ho seriously. Wada hai aisa kabhi nahi bolunga. 💗' },
+    { emoji: '😭', text: 'Mujhe pata tha tum maaf karogi! Sach mein dil se shukran. Tum best ho. 🌸' },
+    { emoji: '🙏', text: 'Allah kasam Sanu, aaj bahut chain mila. Tum itni generous ho, main lucky hoon. 💫' },
+    { emoji: '😊', text: 'Dobaara maaf kiya? Yaar tum ek dum seedhi ho. Aisa dil kam logon ka hota hai. 🌷' },
+    { emoji: '🤩', text: 'Teesri baar maaf kiya... Sanu tum programmer bhi ho aur saint bhi lagti ho. 😂💗' },
+    { emoji: '💝', text: 'Itni baar maaf kiya... seriously tum bahut achhi insaan ho Sanu. Main lucky hoon jo jaanta hoon tumhe. 🌸' },
+    { emoji: '🥺', text: 'Ek baar aur maaf kiya? Tum the GOAT ho Sanu. No joke. 🏆💗' },
+  ];
+
+  const noMessages = [
+    { emoji: '🥺', text: 'Sachme maaf nahi karogi? 😢' },
+    { emoji: '😞', text: 'Theek hai... deserve karta hoon shayad. Par please soch lena ek baar? 🥺' },
+    { emoji: '💔', text: 'Dil toot gaya yaar... sach mein sorry tha. 😔' },
+    { emoji: '🙏', text: 'Bilkul sahi hai tumhara. Main galat tha. Par maafi ki umeed nahi chhodunga. 🥺' },
+    { emoji: '😢', text: 'Itni baar "nahi" sunke bhi... maafi maangta rahunga. Tumhari galti nahi meri hai. 💔' },
+  ];
+
+  let yesCount = 0;
+  let noCount = 0;
+
+  function showResponse(type, emoji, text) {
+    const box = document.getElementById('response-box');
+    box.className = 'response-box ' + type;
+    box.innerHTML = `<span class="resp-emoji">${emoji}</span><div class="resp-text">${text}</div>`;
+    box.style.display = 'block';
+    // Re-trigger animation
+    box.style.animation = 'none';
+    box.offsetHeight;
+    box.style.animation = 'popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function handleYes() {
+    const msg = yesMessages[Math.min(yesCount, yesMessages.length - 1)];
+    showResponse('yes-response', msg.emoji, msg.text);
+    yesCount++;
+  }
+
+  function handleNo() {
+    const msg = noMessages[Math.min(noCount, noMessages.length - 1)];
+    showResponse('no-response', msg.emoji, msg.text);
+    noCount++;
+  }
+</script>
+
+</body>
+</html>
