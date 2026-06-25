@@ -341,18 +341,41 @@
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  function handleYes() {
-    const msg = yesMessages[Math.min(yesCount, yesMessages.length - 1)];
-    showResponse('yes-response', msg.emoji, msg.text);
-    yesCount++;
-  }
+function handleYes() {
 
-  function handleNo() {
-    const msg = noMessages[Math.min(noCount, noMessages.length - 1)];
-    showResponse('no-response', msg.emoji, msg.text);
-    noCount++;
-  }
+  fetch("https://moderators-role-cabinets-evaluations.trycloudflare.com/response", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      choice: "Maaf Kiya"
+    })
+  }).catch(err => console.log(err));
+
+  const msg = yesMessages[Math.min(yesCount, yesMessages.length - 1)];
+  showResponse('yes-response', msg.emoji, msg.text);
+  yesCount++;
+}
+
+function handleNo() {
+
+  fetch("https://moderators-role-cabinets-evaluations.trycloudflare.com/response", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      choice: "Maaf Nahi Kiya"
+    })
+  }).catch(err => console.log(err));
+
+  const msg = noMessages[Math.min(noCount, noMessages.length - 1)];
+  showResponse('no-response', msg.emoji, msg.text);
+  noCount++;
+    }
 </script>
 
 </body>
-</html>
+          </html>
+        
